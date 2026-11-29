@@ -42,7 +42,7 @@ public class EmployeeController {
 	}
 
 	@GetMapping("/{id}")
-	public Employee findById(@PathVariable("id") Long id) {
+	public Employee findById(@PathVariable Long id) {
 		LOGGER.debug("Employee findById request received", kv("employeeId", id));
 		try {
 			Employee employee = repository.findById(id);
@@ -63,7 +63,7 @@ public class EmployeeController {
 	}
 
 	@GetMapping("/department/{departmentId}")
-	public List<Employee> findByDepartment(@PathVariable("departmentId") Long departmentId) {
+	public List<Employee> findByDepartment(@PathVariable Long departmentId) {
 		LOGGER.debug("Employee findByDepartment request received", kv("departmentId", departmentId));
 		List<Employee> employees = repository.findByDepartment(departmentId);
 		LOGGER.info("Employees fetched by department", kv("departmentId", departmentId), kv("count", employees.size()));
@@ -71,7 +71,7 @@ public class EmployeeController {
 	}
 
 	@GetMapping("/organization/{organizationId}")
-	public List<Employee> findByOrganization(@PathVariable("organizationId") Long organizationId) {
+	public List<Employee> findByOrganization(@PathVariable Long organizationId) {
 		LOGGER.debug("Employee findByOrganization request received", kv("organizationId", organizationId));
 		List<Employee> employees = repository.findByOrganization(organizationId);
 		LOGGER.info("Employees fetched by organization", kv("organizationId", organizationId), kv("count", employees.size()));

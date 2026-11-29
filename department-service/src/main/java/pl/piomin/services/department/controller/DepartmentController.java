@@ -31,7 +31,7 @@ public class DepartmentController {
 	}
 	
 	@GetMapping("/{id}")
-	public Department findById(@PathVariable("id") Long id) {
+	public Department findById(@PathVariable Long id) {
 		LOGGER.info("Department find {}", kv("departmentId", id));
 		return repository.findById(id);
 	}
@@ -43,13 +43,13 @@ public class DepartmentController {
 	}
 	
 	@GetMapping("/organization/{organizationId}")
-	public List<Department> findByOrganization(@PathVariable("organizationId") Long organizationId) {
+	public List<Department> findByOrganization(@PathVariable Long organizationId) {
 		LOGGER.info("Department find by organization {}", kv("organizationId", organizationId));
 		return repository.findByOrganization(organizationId);
 	}
 	
 	@GetMapping("/organization/{organizationId}/with-employees")
-	public List<Department> findByOrganizationWithEmployees(@PathVariable("organizationId") Long organizationId) {
+	public List<Department> findByOrganizationWithEmployees(@PathVariable Long organizationId) {
 		LOGGER.info("Department find with employees {}", kv("organizationId", organizationId));
 		return repository.findByOrganization(organizationId).stream()
 				.map(d -> d.withEmployees(employeeClient.findByDepartment(d.id())))

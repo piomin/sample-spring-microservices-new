@@ -46,27 +46,27 @@ public class OrganizationController {
 	}
 	
 	@GetMapping("/{id}")
-	public Organization findById(@PathVariable("id") Long id) {
+	public Organization findById(@PathVariable Long id) {
 		LOGGER.info("Organization find {}", kv("organizationId", id));
 		return repository.findById(id);
 	}
 
 	@GetMapping("/{id}/with-departments")
-	public Organization findByIdWithDepartments(@PathVariable("id") Long id) {
+	public Organization findByIdWithDepartments(@PathVariable Long id) {
 		LOGGER.info("Organization with departments find {}", kv("organizationId", id));
 		Organization organization = repository.findById(id);
 		return organization.withDepartments(departmentClient.findByOrganization(organization.id()));
 	}
 	
 	@GetMapping("/{id}/with-departments-and-employees")
-	public Organization findByIdWithDepartmentsAndEmployees(@PathVariable("id") Long id) {
+	public Organization findByIdWithDepartmentsAndEmployees(@PathVariable Long id) {
 		LOGGER.info("Organization with departments and employees find {}", kv("organizationId", id));
 		Organization organization = repository.findById(id);
 		return organization.withDepartments(departmentClient.findByOrganizationWithEmployees(organization.id()));
 	}
 	
 	@GetMapping("/{id}/with-employees")
-	public Organization findByIdWithEmployees(@PathVariable("id") Long id) {
+	public Organization findByIdWithEmployees(@PathVariable Long id) {
 		LOGGER.info("Organization with employees find {}", kv("organizationId", id));
 		Organization organization = repository.findById(id);
 		return organization.withEmployees(employeeClient.findByOrganization(organization.id()));
