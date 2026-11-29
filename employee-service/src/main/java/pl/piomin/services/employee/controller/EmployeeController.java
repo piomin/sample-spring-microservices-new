@@ -5,7 +5,6 @@ import java.util.NoSuchElementException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,18 +22,21 @@ public class EmployeeController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(EmployeeController.class);
 
-	@Autowired
-	EmployeeRepository repository;
+	private final EmployeeRepository repository;
+
+	public EmployeeController(EmployeeRepository repository) {
+		this.repository = repository;
+	}
 
 	@PostMapping("/")
 	public Employee add(@RequestBody Employee employee) {
-		LOGGER.debug("Employee add request received", kv("organizationId", employee.getOrganizationId()), kv("departmentId", employee.getDepartmentId()));
+		LOGGER.debug("Employee add request received", kv("organizationId", employee.organizationId()), kv("departmentId", employee.departmentId()));
 		try {
 			Employee saved = repository.add(employee);
-			LOGGER.info("Employee added", kv("employeeId", saved.getId()), kv("organizationId", saved.getOrganizationId()), kv("departmentId", saved.getDepartmentId()));
+			LOGGER.info("Employee added", kv("employeeId", saved.id()), kv("organizationId", saved.organizationId()), kv("departmentId", saved.departmentId()));
 			return saved;
 		} catch (Exception e) {
-			LOGGER.error("Failed to add employee", kv("errorCode", ErrorCode.INTERNAL_ERROR.getCode()), kv("organizationId", employee.getOrganizationId()), e);
+			LOGGER.error("Failed to add employee", kv("errorCode", ErrorCode.INTERNAL_ERROR.getCode()), kv("organizationId", employee.organizationId()), e);
 			throw e;
 		}
 	}

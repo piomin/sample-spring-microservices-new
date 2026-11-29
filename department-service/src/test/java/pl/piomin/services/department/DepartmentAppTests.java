@@ -43,9 +43,9 @@ public class DepartmentAppTests {
                 .exchange()
                 .expectStatus().is2xxSuccessful()
                 .expectBody(Department.class)
-                .value(department -> assertNotNull(department.getId()))
-                .value(department -> assertNotNull(department.getName()))
-                .value(department -> assertEquals(1L, department.getId()));
+                .value(department -> assertNotNull(department.id()))
+                .value(department -> assertNotNull(department.name()))
+                .value(department -> assertEquals(1L, department.id()));
     }
 
     @Test
@@ -75,7 +75,7 @@ public class DepartmentAppTests {
                 .exchange()
                 .expectStatus().is2xxSuccessful()
                 .expectBody(Department.class)
-                .value(dep -> assertNotNull(dep.getId()))
-                .value(dep -> assertNotNull(dep.getName()));
+                .value(dep -> assertNotNull(dep.id()))
+                .value(dep -> assertNotNull(dep.name()));
     }
 }

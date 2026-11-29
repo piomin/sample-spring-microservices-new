@@ -7,16 +7,16 @@ services:
     ports:
       - "9411:9411"
   config-service:
-    image: piomin/config-service:1.1-SNAPSHOT
+    image: piomin/config-service:1.2-SNAPSHOT
     ports:
       - "8088:8088"
     healthcheck:
-      test: curl --fail http://localhost:8088/employee/docker  || exit 1
+      test: curl --fail http://localhost:8088/actuator/health || exit 1
       interval: 5s
       timeout: 2s
       retries: 3
   discovery-service:
-    image: piomin/discovery-service:1.1-SNAPSHOT
+    image: piomin/discovery-service:1.2-SNAPSHOT
     ports:
       - "8061:8061"
     depends_on:
@@ -32,7 +32,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
   employee-service:
-    image: piomin/employee-service:1.2-SNAPSHOT
+    image: piomin/employee-service:1.3-SNAPSHOT
     ports:
       - "8080"
     depends_on:
@@ -45,7 +45,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
   department-service:
-    image: piomin/department-service:1.2-SNAPSHOT
+    image: piomin/department-service:1.3-SNAPSHOT
     ports:
       - "8080"
     depends_on:
@@ -59,7 +59,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
   organization-service:
-    image: piomin/organization-service:1.2-SNAPSHOT
+    image: piomin/organization-service:1.3-SNAPSHOT
     ports:
       - "8080"
     depends_on:
@@ -74,7 +74,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
   gateway-service:
-    image: piomin/gateway-service:1.1-SNAPSHOT
+    image: piomin/gateway-service:1.2-SNAPSHOT
     ports:
       - "8060:8060"
     depends_on:

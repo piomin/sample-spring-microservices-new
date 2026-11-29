@@ -1,68 +1,28 @@
 package pl.piomin.services.organization.model;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class Organization {
+public record Organization(Long id, String name, String address, List<Department> departments, List<Employee> employees) {
 
-	private Long id;
-	private String name;
-	private String address;
-	private List<Department> departments = new ArrayList<>();
-	private List<Employee> employees = new ArrayList<>();
-
-	public Organization() {
-
+	public Organization {
+		departments = departments == null ? List.of() : List.copyOf(departments);
+		employees = employees == null ? List.of() : List.copyOf(employees);
 	}
-	
+
 	public Organization(String name, String address) {
-		this.name = name;
-		this.address = address;
+		this(null, name, address, List.of(), List.of());
 	}
 
-	public Long getId() {
-		return id;
+	public Organization withId(Long id) {
+		return new Organization(id, name, address, departments, employees);
 	}
 
-	public void setId(Long id) {
-		this.id = id;
+	public Organization withDepartments(List<Department> departments) {
+		return new Organization(id, name, address, departments, employees);
 	}
 
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public String getAddress() {
-		return address;
-	}
-
-	public void setAddress(String address) {
-		this.address = address;
-	}
-
-	public List<Department> getDepartments() {
-		return departments;
-	}
-
-	public void setDepartments(List<Department> departments) {
-		this.departments = departments;
-	}
-
-	public List<Employee> getEmployees() {
-		return employees;
-	}
-
-	public void setEmployees(List<Employee> employees) {
-		this.employees = employees;
-	}
-
-	@Override
-	public String toString() {
-		return "Organization [id=" + id + ", name=" + name + ", address=" + address + "]";
+	public Organization withEmployees(List<Employee> employees) {
+		return new Organization(id, name, address, departments, employees);
 	}
 
 }

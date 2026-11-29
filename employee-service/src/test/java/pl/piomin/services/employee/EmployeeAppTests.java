@@ -37,9 +37,9 @@ public class EmployeeAppTests {
                 .exchange()
                 .expectStatus().is2xxSuccessful()
                 .expectBody(Employee.class)
-                .value(employee -> assertNotNull(employee.getId()))
-                .value(employee -> assertNotNull(employee.getName()))
-                .value(employee -> assertEquals(1L, employee.getId()));
+                .value(employee -> assertNotNull(employee.id()))
+                .value(employee -> assertNotNull(employee.name()))
+                .value(employee -> assertEquals(1L, employee.id()));
     }
 
     @Test
@@ -67,7 +67,7 @@ public class EmployeeAppTests {
                 .exchange()
                 .expectStatus().is2xxSuccessful()
                 .expectBody(Employee.class)
-                .value(emp -> assertNotNull(emp.getId()))
-                .value(emp -> assertNotNull(emp.getName()));
+                .value(emp -> assertNotNull(emp.id()))
+                .value(emp -> assertNotNull(emp.name()));
     }
 }

@@ -16,6 +16,8 @@ import pl.piomin.services.organization.client.EmployeeClient;
 import pl.piomin.services.organization.model.Organization;
 import pl.piomin.services.organization.repository.OrganizationRepository;
 
+import static net.logstash.logback.argument.StructuredArguments.kv;
+
 @RestController
 public class OrganizationController {
 
@@ -33,44 +35,41 @@ public class OrganizationController {
 
 	@PostMapping("/")
 	public Organization add(@RequestBody Organization organization) {
-		LOGGER.info("Organization add: {}", organization);
+		LOGGER.info("Organization add {}", kv("name", organization.name()));
 		return repository.add(organization);
 	}
 	
 	@GetMapping("/")
 	public List<Organization> findAll() {
-		LOGGER.info("Organization find");
+		LOGGER.info("Organization find all");
 		return repository.findAll();
 	}
 	
 	@GetMapping("/{id}")
 	public Organization findById(@PathVariable("id") Long id) {
-		LOGGER.info("Organization find: id={}", id);
+		LOGGER.info("Organization find {}", kv("organizationId", id));
 		return repository.findById(id);
 	}
 
 	@GetMapping("/{id}/with-departments")
 	public Organization findByIdWithDepartments(@PathVariable("id") Long id) {
-		LOGGER.info("Organization with departments find: id={}", id);
+		LOGGER.info("Organization with departments find {}", kv("organizationId", id));
 		Organization organization = repository.findById(id);
-		organization.setDepartments(departmentClient.findByOrganization(organization.getId()));
-		return organization;
+		return organization.withDepartments(departmentClient.findByOrganization(organization.id()));
 	}
 	
 	@GetMapping("/{id}/with-departments-and-employees")
 	public Organization findByIdWithDepartmentsAndEmployees(@PathVariable("id") Long id) {
-		LOGGER.info("Organization with departments and employees find: id={}", id);
+		LOGGER.info("Organization with departments and employees find {}", kv("organizationId", id));
 		Organization organization = repository.findById(id);
-		organization.setDepartments(departmentClient.findByOrganizationWithEmployees(organization.getId()));
-		return organization;
+		return organization.withDepartments(departmentClient.findByOrganizationWithEmployees(organization.id()));
 	}
 	
 	@GetMapping("/{id}/with-employees")
 	public Organization findByIdWithEmployees(@PathVariable("id") Long id) {
-		LOGGER.info("Organization with employees find: id={}", id);
+		LOGGER.info("Organization with employees find {}", kv("organizationId", id));
 		Organization organization = repository.findById(id);
-		organization.setEmployees(employeeClient.findByOrganization(organization.getId()));
-		return organization;
+		return organization.withEmployees(employeeClient.findByOrganization(organization.id()));
 	}
 	
 }

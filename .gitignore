@@ -1,2 +1,7 @@
 /.project
 /.settings/
+.idea/
+target/
+logs/
+*.iml
+.DS_Store
