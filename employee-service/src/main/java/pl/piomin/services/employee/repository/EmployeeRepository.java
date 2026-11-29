@@ -1,43 +1,44 @@
 package pl.piomin.services.employee.repository;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicLong;
 
 import pl.piomin.services.employee.model.Employee;
 
 public class EmployeeRepository {
 
-	private List<Employee> employees = new ArrayList<>();
-	
+	private final List<Employee> employees = new CopyOnWriteArrayList<>();
+	private final AtomicLong sequence = new AtomicLong();
+
 	public Employee add(Employee employee) {
-		employee.setId((long) (employees.size()+1));
-		employees.add(employee);
-		return employee;
+		Employee saved = employee.withId(sequence.incrementAndGet());
+		employees.add(saved);
+		return saved;
 	}
-	
+
 	public Employee findById(Long id) {
 		return employees.stream()
-				.filter(a -> a.getId().equals(id))
+				.filter(a -> a.id().equals(id))
 				.findFirst()
 				.orElseThrow();
 	}
-	
+
 	public List<Employee> findAll() {
 		return employees;
 	}
-	
+
 	public List<Employee> findByDepartment(Long departmentId) {
 		return employees.stream()
-				.filter(a -> a.getDepartmentId().equals(departmentId))
+				.filter(a -> Objects.equals(a.departmentId(), departmentId))
 				.toList();
 	}
-	
+
 	public List<Employee> findByOrganization(Long organizationId) {
 		return employees.stream()
-				.filter(a -> a.getOrganizationId().equals(organizationId))
+				.filter(a -> Objects.equals(a.organizationId(), organizationId))
 				.toList();
 	}
-	
+
 }

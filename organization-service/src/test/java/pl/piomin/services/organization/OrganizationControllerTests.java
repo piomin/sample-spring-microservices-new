@@ -45,9 +45,9 @@ public class OrganizationControllerTests {
                 .exchange()
                 .expectStatus().is2xxSuccessful()
                 .expectBody(Organization.class)
-                .value(organization -> assertNotNull(organization.getId()))
-                .value(organization -> assertNotNull(organization.getName()))
-                .value(organization -> assertEquals(1L, organization.getId()));
+                .value(organization -> assertNotNull(organization.id()))
+                .value(organization -> assertNotNull(organization.name()))
+                .value(organization -> assertEquals(1L, organization.id()));
     }
 
     @Test
@@ -58,8 +58,8 @@ public class OrganizationControllerTests {
                 .exchange()
                 .expectStatus().is2xxSuccessful()
                 .expectBody(Organization.class)
-                .value(organization -> assertNotNull(organization.getId()))
-                .value(organization -> assertFalse(organization.getDepartments().isEmpty()));
+                .value(organization -> assertNotNull(organization.id()))
+                .value(organization -> assertFalse(organization.departments().isEmpty()));
     }
 
     @Test
@@ -69,7 +69,7 @@ public class OrganizationControllerTests {
                 .exchange()
                 .expectStatus().is2xxSuccessful()
                 .expectBody(Organization.class)
-                .value(org -> assertNotNull(org.getId()))
-                .value(org -> assertNotNull(org.getName()));
+                .value(org -> assertNotNull(org.id()))
+                .value(org -> assertNotNull(org.name()));
     }
 }

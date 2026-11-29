@@ -9,6 +9,8 @@ import pl.piomin.services.department.repository.DepartmentRepository;
 
 import java.util.List;
 
+import static net.logstash.logback.argument.StructuredArguments.kv;
+
 @RestController
 public class DepartmentController {
 
@@ -24,34 +26,34 @@ public class DepartmentController {
 
 	@PostMapping("/")
 	public Department add(@RequestBody Department department) {
-		LOGGER.info("Department add: {}", department);
+		LOGGER.info("Department add {}", kv("organizationId", department.organizationId()));
 		return repository.add(department);
 	}
 	
 	@GetMapping("/{id}")
-	public Department findById(@PathVariable("id") Long id) {
-		LOGGER.info("Department find: id={}", id);
+	public Department findById(@PathVariable Long id) {
+		LOGGER.info("Department find {}", kv("departmentId", id));
 		return repository.findById(id);
 	}
 	
 	@GetMapping("/")
 	public List<Department> findAll() {
-		LOGGER.info("Department find");
+		LOGGER.info("Department find all");
 		return repository.findAll();
 	}
 	
 	@GetMapping("/organization/{organizationId}")
-	public List<Department> findByOrganization(@PathVariable("organizationId") Long organizationId) {
-		LOGGER.info("Department find: organizationId={}", organizationId);
+	public List<Department> findByOrganization(@PathVariable Long organizationId) {
+		LOGGER.info("Department find by organization {}", kv("organizationId", organizationId));
 		return repository.findByOrganization(organizationId);
 	}
 	
 	@GetMapping("/organization/{organizationId}/with-employees")
-	public List<Department> findByOrganizationWithEmployees(@PathVariable("organizationId") Long organizationId) {
-		LOGGER.info("Department find with employees: organizationId={}", organizationId);
-		List<Department> departments = repository.findByOrganization(organizationId);
-		departments.forEach(d -> d.setEmployees(employeeClient.findByDepartment(d.getId())));
-		return departments;
+	public List<Department> findByOrganizationWithEmployees(@PathVariable Long organizationId) {
+		LOGGER.info("Department find with employees {}", kv("organizationId", organizationId));
+		return repository.findByOrganization(organizationId).stream()
+				.map(d -> d.withEmployees(employeeClient.findByDepartment(d.id())))
+				.toList();
 	}
 	
 }

@@ -21,7 +21,7 @@ public class DepartmentRepositoryTest {
         Department department = new Department(1L, "Test");
         department = repository.add(department);
         Assert.notNull(department, "Department is null.");
-        Assert.isTrue(department.getId() == 1L, "Department bad id.");
+        Assert.isTrue(department.id() == 1L, "Department bad id.");
     }
 
     @Test
@@ -29,7 +29,7 @@ public class DepartmentRepositoryTest {
     void testFindAll() {
         List<Department> departments = repository.findAll();
         Assert.isTrue(departments.size() == 1, "Departments size is wrong.");
-        Assert.isTrue(departments.get(0).getId() == 1L, "Department bad id.");
+        Assert.isTrue(departments.get(0).id() == 1L, "Department bad id.");
     }
 
     @Test
@@ -37,7 +37,7 @@ public class DepartmentRepositoryTest {
     void testFindByOrganization() {
         List<Department> departments = repository.findByOrganization(1L);
         Assert.isTrue(departments.size() == 1, "Departments size is wrong.");
-        Assert.isTrue(departments.get(0).getId() == 1L, "Department bad id.");
+        Assert.isTrue(departments.get(0).id() == 1L, "Department bad id.");
     }
 
     @Test
@@ -45,7 +45,7 @@ public class DepartmentRepositoryTest {
     void testFindById() {
         Department department = repository.findById(1L);
         Assert.notNull(department, "Department not found.");
-        Assert.isTrue(department.getId() == 1L, "Department bad id.");
+        Assert.isTrue(department.id() == 1L, "Department bad id.");
     }
 
 }

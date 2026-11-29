@@ -2,34 +2,37 @@ package pl.piomin.services.department.repository;
 
 import pl.piomin.services.department.model.Department;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class DepartmentRepository {
 
-	private List<Department> departments = new ArrayList<>();
-	
+	private final List<Department> departments = new CopyOnWriteArrayList<>();
+	private final AtomicLong sequence = new AtomicLong();
+
 	public Department add(Department department) {
-		department.setId((long) (departments.size()+1));
-		departments.add(department);
-		return department;
+		Department saved = department.withId(sequence.incrementAndGet());
+		departments.add(saved);
+		return saved;
 	}
-	
+
 	public Department findById(Long id) {
 		return departments.stream()
-				.filter(a -> a.getId().equals(id))
+				.filter(a -> a.id().equals(id))
 				.findFirst()
 				.orElseThrow();
 	}
-	
+
 	public List<Department> findAll() {
 		return departments;
 	}
-	
+
 	public List<Department> findByOrganization(Long organizationId) {
 		return departments.stream()
-				.filter(a -> a.getOrganizationId().equals(organizationId))
+				.filter(a -> Objects.equals(a.organizationId(), organizationId))
 				.toList();
 	}
-	
+
 }
