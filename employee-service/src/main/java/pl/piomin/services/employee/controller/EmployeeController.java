@@ -1,7 +1,6 @@
 package pl.piomin.services.employee.controller;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import pl.piomin.services.employee.exception.EmployeeNotFoundException;
 import pl.piomin.services.employee.model.Employee;
 import pl.piomin.services.employee.model.ErrorCode;
 import pl.piomin.services.employee.repository.EmployeeRepository;
@@ -48,7 +48,7 @@ public class EmployeeController {
 			Employee employee = repository.findById(id);
 			LOGGER.info("Employee found", kv("employeeId", id));
 			return employee;
-		} catch (NoSuchElementException e) {
+		} catch (EmployeeNotFoundException e) {
 			LOGGER.error("Employee not found", kv("errorCode", ErrorCode.EMPLOYEE_NOT_FOUND.getCode()), kv("employeeId", id), e);
 			throw e;
 		}

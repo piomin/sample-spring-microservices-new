@@ -1,5 +1,6 @@
 package pl.piomin.services.department.repository;
 
+import pl.piomin.services.department.exception.DepartmentNotFoundException;
 import pl.piomin.services.department.model.Department;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class DepartmentRepository {
 		return departments.stream()
 				.filter(a -> a.id().equals(id))
 				.findFirst()
-				.orElseThrow();
+				.orElseThrow(() -> new DepartmentNotFoundException(id));
 	}
 
 	public List<Department> findAll() {

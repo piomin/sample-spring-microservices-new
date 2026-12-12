@@ -1,5 +1,6 @@
 package pl.piomin.services.organization.repository;
 
+import pl.piomin.services.organization.exception.OrganizationNotFoundException;
 import pl.piomin.services.organization.model.Organization;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class OrganizationRepository {
 		return organizations.stream()
 				.filter(a -> a.id().equals(id))
 				.findFirst()
-				.orElseThrow();
+				.orElseThrow(() -> new OrganizationNotFoundException(id));
 	}
 
 	public List<Organization> findAll() {

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import pl.piomin.services.employee.model.Employee;
 
@@ -69,5 +70,18 @@ public class EmployeeAppTests {
                 .expectBody(Employee.class)
                 .value(emp -> assertNotNull(emp.id()))
                 .value(emp -> assertNotNull(emp.name()));
+    }
+
+    @Test
+    void findByIdNotFound() {
+        restClient.get().uri("/{id}", 999999L)
+                .exchange()
+                .expectStatus().isNotFound()
+                .expectHeader().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON)
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(404)
+                .jsonPath("$.title").isEqualTo("Employee not found")
+                .jsonPath("$.detail").isEqualTo("Employee with id 999999 not found")
+                .jsonPath("$.instance").isEqualTo("/999999");
     }
 }

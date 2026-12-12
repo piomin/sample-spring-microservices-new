@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicLong;
 
+import pl.piomin.services.employee.exception.EmployeeNotFoundException;
 import pl.piomin.services.employee.model.Employee;
 
 public class EmployeeRepository {
@@ -22,7 +23,7 @@ public class EmployeeRepository {
 		return employees.stream()
 				.filter(a -> a.id().equals(id))
 				.findFirst()
-				.orElseThrow();
+				.orElseThrow(() -> new EmployeeNotFoundException(id));
 	}
 
 	public List<Employee> findAll() {

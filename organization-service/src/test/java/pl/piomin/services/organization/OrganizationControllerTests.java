@@ -8,6 +8,7 @@ import org.springframework.boot.resttestclient.TestRestTemplate;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import pl.piomin.services.organization.client.DepartmentClient;
 import pl.piomin.services.organization.model.Department;
@@ -71,5 +72,30 @@ public class OrganizationControllerTests {
                 .expectBody(Organization.class)
                 .value(org -> assertNotNull(org.id()))
                 .value(org -> assertNotNull(org.name()));
+    }
+
+    @Test
+    void findByIdNotFound() {
+        restClient.get().uri("/{id}", 999999L)
+                .exchange()
+                .expectStatus().isNotFound()
+                .expectHeader().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON)
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(404)
+                .jsonPath("$.title").isEqualTo("Organization not found")
+                .jsonPath("$.detail").isEqualTo("Organization with id 999999 not found")
+                .jsonPath("$.instance").isEqualTo("/999999");
+    }
+
+    @Test
+    void findByIdWithDepartmentsNotFound() {
+        restClient.get().uri("/{id}/with-departments", 999999L)
+                .exchange()
+                .expectStatus().isNotFound()
+                .expectHeader().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON)
+                .expectBody()
+                .jsonPath("$.title").isEqualTo("Organization not found")
+                .jsonPath("$.instance").isEqualTo("/999999/with-departments");
+        Mockito.verifyNoInteractions(departmentClient);
     }
 }
