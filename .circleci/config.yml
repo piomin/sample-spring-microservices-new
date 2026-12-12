@@ -1,6 +1,25 @@
 version: 2.1
 
 jobs:
+  test:
+    executor: jdk
+    steps:
+      - checkout
+      - maven/with_cache:
+          steps:
+            - run:
+                name: Run tests
+                command: mvn test
+      - run:
+          name: Collect test results
+          when: always
+          command: |
+            mkdir -p ~/test-results/junit
+            find . -type f -path '*/target/surefire-reports/*.xml' -exec cp --parents {} ~/test-results/junit/ \;
+      - store_test_results:
+          path: ~/test-results
+      - store_artifacts:
+          path: ~/test-results
   analyze:
     docker:
       - image: 'cimg/openjdk:25.0.5'
@@ -50,8 +69,7 @@ orbs:
 workflows:
   maven_test:
     jobs:
-      - maven/test:
-          executor: jdk
+      - test
       - analyze:
           context: SonarCloud
       - build-image
