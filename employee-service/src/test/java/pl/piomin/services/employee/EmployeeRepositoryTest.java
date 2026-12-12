@@ -5,10 +5,14 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.util.Assert;
+import pl.piomin.services.employee.exception.EmployeeNotFoundException;
 import pl.piomin.services.employee.model.Employee;
 import pl.piomin.services.employee.repository.EmployeeRepository;
 
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class EmployeeRepositoryTest {
@@ -54,6 +58,12 @@ public class EmployeeRepositoryTest {
         Employee employee = repository.findById(1L);
         Assert.notNull(employee, "Employee not found.");
         Assert.isTrue(employee.id() == 1L, "Employee bad id.");
+    }
+
+    @Test
+    void testFindByIdNotFound() {
+        EmployeeNotFoundException e = assertThrows(EmployeeNotFoundException.class, () -> new EmployeeRepository().findById(999999L));
+        assertEquals("Employee with id 999999 not found", e.getMessage());
     }
 
 }

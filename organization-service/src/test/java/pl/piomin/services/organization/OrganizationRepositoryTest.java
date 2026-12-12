@@ -5,10 +5,14 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.util.Assert;
+import pl.piomin.services.organization.exception.OrganizationNotFoundException;
 import pl.piomin.services.organization.model.Organization;
 import pl.piomin.services.organization.repository.OrganizationRepository;
 
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class OrganizationRepositoryTest {
@@ -38,6 +42,12 @@ public class OrganizationRepositoryTest {
         Organization organization = repository.findById(1L);
         Assert.notNull(organization, "Organization not found.");
         Assert.isTrue(organization.id() == 1L, "Organization bad id.");
+    }
+
+    @Test
+    void testFindByIdNotFound() {
+        OrganizationNotFoundException e = assertThrows(OrganizationNotFoundException.class, () -> new OrganizationRepository().findById(999999L));
+        assertEquals("Organization with id 999999 not found", e.getMessage());
     }
 
 }

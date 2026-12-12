@@ -5,10 +5,14 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.util.Assert;
+import pl.piomin.services.department.exception.DepartmentNotFoundException;
 import pl.piomin.services.department.model.Department;
 import pl.piomin.services.department.repository.DepartmentRepository;
 
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class DepartmentRepositoryTest {
@@ -46,6 +50,12 @@ public class DepartmentRepositoryTest {
         Department department = repository.findById(1L);
         Assert.notNull(department, "Department not found.");
         Assert.isTrue(department.id() == 1L, "Department bad id.");
+    }
+
+    @Test
+    void testFindByIdNotFound() {
+        DepartmentNotFoundException e = assertThrows(DepartmentNotFoundException.class, () -> new DepartmentRepository().findById(999999L));
+        assertEquals("Department with id 999999 not found", e.getMessage());
     }
 
 }
