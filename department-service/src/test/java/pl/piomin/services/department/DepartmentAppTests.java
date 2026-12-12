@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import pl.piomin.services.department.client.EmployeeClient;
 import pl.piomin.services.department.model.Department;
@@ -77,5 +78,18 @@ public class DepartmentAppTests {
                 .expectBody(Department.class)
                 .value(dep -> assertNotNull(dep.id()))
                 .value(dep -> assertNotNull(dep.name()));
+    }
+
+    @Test
+    void findByIdNotFound() {
+        restClient.get().uri("/{id}", 999999L)
+                .exchange()
+                .expectStatus().isNotFound()
+                .expectHeader().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON)
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(404)
+                .jsonPath("$.title").isEqualTo("Department not found")
+                .jsonPath("$.detail").isEqualTo("Department with id 999999 not found")
+                .jsonPath("$.instance").isEqualTo("/999999");
     }
 }
